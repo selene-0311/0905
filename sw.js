@@ -8,7 +8,7 @@
 // 失败），SW 最迟约 10 秒内必然激活，安装/加载都不再无限挂起。
 const CACHE = 'chuanxun-v1-cxsplash';
 const BUILD_INFO = '部署于 2026-10-30 15:16';
-const PRECACHE = ["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./icon-180.png","./js/pack-01.js","./js/pack-02.js","./js/pack-03.js","./js/pack-04.js","./js/pack-05.js","./js/pack-06.js","./js/pack-07.js","./js/pack-08.js","./css/chuanxun-gallery.css","./assets/gallery/zhixuan.jpg","./assets/gallery/moyun.jpg","./assets/gallery/gaozhi.jpg","./assets/gallery/yuchuang.jpg","./assets/gallery/yuanshan.jpg","./assets/gallery/gezhi.jpg"];
+const PRECACHE = ["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./icon-180.png","./pack-01.js","./pack-02.js","./pack-03.js","./pack-04.js","./pack-05.js","./pack-06.js","./pack-07.js","./pack-08.js","./chuanxun-gallery.css","./zhixuan.jpg","./moyun.jpg","./gaozhi.jpg","./yuchuang.jpg","./yuanshan.jpg","./gezhi.jpg"];
 // v3.10.x：网络优先超时从 8000 → 3500ms。GitHub Pages 国内访问经常 >8s，
 // 原 8s 超时导致手机端 fetch 频繁超时 → 回退 SW 缓存旧 index.html → 用户永远
 // 看不到新版。缩短到 3.5s：慢网络下页面秒开（回退缓存），配合页面版本检测 +
