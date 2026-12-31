@@ -1,0 +1,151 @@
+/* 传讯 · 朋友圈改成微信式
+   结构上做四件事：① 动态从「卡片」改成整页通栏、细分隔线；
+   ② 时间移到正文下方一行，右侧一枚灰色「···」；
+   ③ 原来那排「赞/评论/贴纸/收藏」四个大按钮收进「···」弹出的深色小条；
+   ④ 点赞与评论合并成一块浅灰底（点赞行 + 虚线 + 评论列表），和微信一致。
+   DOM 由 js/chuanxun-feed.js 重排，这里只负责长相。 */
+
+/* ---------- 动态：去卡片 ---------- */
+#page-feed .feed-post,
+#page-feed-all .feed-post {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(17, 17, 17, .06) !important;
+  border-radius: 0 !important;
+  padding: 15px 0 13px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+#page-feed .feed-post:last-child,
+#page-feed-all .feed-post:last-child { border-bottom: none !important; }
+
+#page-feed .feed-head,
+#page-feed-all .feed-head { align-items: flex-start !important; gap: 9px !important; }
+#page-feed .feed-head .feed-av,
+#page-feed-all .feed-head .feed-av,
+.feed-head-av .feed-av {
+  width: 38px; height: 38px; border-radius: 5px !important;
+}
+#page-feed .feed-name,
+#page-feed-all .feed-name { font-size: 13.5px !important; font-weight: 600 !important; letter-spacing: .02em; }
+
+/* 正文：从头像右侧起排，像微信那样缩进 */
+#page-feed .feed-content,
+#page-feed-all .feed-content {
+  margin-top: 7px !important; padding-left: 47px !important;
+  font-size: 14.5px !important; line-height: 1.76 !important;
+}
+#page-feed .feed-content .feed-imgs,
+#page-feed-all .feed-content .feed-imgs {
+  grid-template-columns: repeat(3, 1fr) !important; gap: 4px !important; margin-top: 7px !important;
+}
+#page-feed .feed-imgs img,
+#page-feed-all .feed-imgs img { border-radius: 3px !important; }
+#page-feed .feed-expand,
+#page-feed-all .feed-expand { margin-left: 0 !important; }
+
+/* ---------- 时间行 + 「···」 ---------- */
+.cx-feed-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-left: 47px; margin-top: 8px; position: relative;
+}
+.cx-feed-meta .feed-time {
+  font-size: 11px !important; color: #9b968e !important; margin: 0 !important;
+  letter-spacing: .02em;
+}
+.cx-feed-dots {
+  flex: 0 0 auto;
+  width: 26px; height: 17px; border-radius: 4px;
+  background: #f2f0ec; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 2px;
+  padding: 0;
+}
+.cx-feed-dots i {
+  width: 3px; height: 3px; border-radius: 50%; background: #6b6761; display: block;
+}
+.cx-feed-dots:active { background: #e6e3dd; }
+.cx-feed-dots.on { background: #111; }
+.cx-feed-dots.on i { background: #f7f5f0; }
+
+/* 「···」弹出的深色小条 */
+.cx-feed-pop {
+  position: absolute; right: 0; top: calc(100% + 7px); z-index: 30;
+  display: none; align-items: center;
+  padding: 3px;
+  background: #45423d; color: #fff;
+  border-radius: 9px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .26);
+  transform-origin: right center;
+  animation: cx-feed-pop-in .14s ease both;
+}
+.cx-feed-pop.open { display: flex; }
+@keyframes cx-feed-pop-in { from { transform: scale(.86); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.cx-feed-pop .feed-act {
+  flex-direction: column; gap: 3px;
+  min-width: 46px; padding: 6px 8px !important;
+  color: #f2efe9 !important; font-size: 10.5px !important;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.cx-feed-pop .feed-act svg { width: 15px; height: 15px; }
+.cx-feed-pop .feed-act:active { background: rgba(255, 255, 255, .14); }
+.cx-feed-pop .feed-act.liked,
+.cx-feed-pop .feed-act.faved { color: #f3c9c9 !important; }
+
+/* 删除：从头上挪进弹层，做成一行朴素文字 */
+.cx-feed-pop .feed-del {
+  display: flex; align-items: center; gap: 4px;
+  background: none; border: none; cursor: pointer;
+  color: #e7c0c0; font-size: 10.5px; font-family: inherit;
+  padding: 6px 8px; border-radius: 7px; white-space: nowrap;
+}
+.cx-feed-pop .feed-del svg { width: 14px; height: 14px; }
+
+/* ---------- 点赞 + 评论：一块浅灰 ---------- */
+.cx-feed-block {
+  margin: 8px 0 0 47px;
+  background: #f4f2ee;
+  border-radius: 5px;
+  padding: 2px 10px 3px;
+  font-size: 12.5px;
+  overflow: hidden;
+}
+.cx-feed-block .feed-likes {
+  background: transparent !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 7px 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.7 !important;
+  color: #3d3a35 !important;
+}
+.cx-feed-block .feed-comments {
+  margin: 0 !important;
+  padding: 7px 0 !important;
+  border-top: 1px dashed rgba(17, 17, 17, .13) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.cx-feed-block .feed-comments:first-child { border-top: none !important; }
+.cx-feed-block .feed-c-name { font-weight: 600 !important; color: #3d3a35 !important; }
+.cx-feed-block .feed-c-text { color: #3d3a35 !important; }
+
+/* 只有评论没有点赞时，块的顶边不要留空 */
+.cx-feed-block:not(:has(.feed-likes)) .feed-comments:first-child { border-top: none !important; padding-top: 6px !important; }
+
+/* 深色主题 */
+[data-theme="dark"] #page-feed .feed-post,
+[data-theme="dark"] #page-feed-all .feed-post { border-bottom-color: rgba(255, 255, 255, .08) !important; }
+[data-theme="dark"] .cx-feed-block { background: #232327; }
+[data-theme="dark"] .cx-feed-block .feed-likes,
+[data-theme="dark"] .cx-feed-block .feed-c-name,
+[data-theme="dark"] .cx-feed-block .feed-c-text { color: #d5cfc6 !important; }
+[data-theme="dark"] .cx-feed-dots { background: #26262b; }
+[data-theme="dark"] .cx-feed-dots i { background: #b6b0a7; }
+[data-theme="dark"] .cx-feed-dots.on { background: #ece8e1; }
+[data-theme="dark"] .cx-feed-dots.on i { background: #17171a; }
+
+/* 封面下的动态列表左右留一点，和头部对齐 */
+#page-feed #feed-list { padding: 0 14px; }

@@ -1,0 +1,277 @@
+/* ============================================================
+   传讯 · 开屏卡公告（v3：与主页同一套白纸黑字）
+   主页是白底、细线、宋体、黑胶囊按钮，这张卡也照这个来：
+   没有深色头带，只有一行小字抬头、一条细日期线、几个浅灰格子。
+   ============================================================ */
+
+.cx-dg-mask {
+  position: fixed; inset: 0; z-index: 9998;
+  display: none; align-items: center; justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, .34);
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  backdrop-filter: blur(10px) saturate(1.05);
+}
+.cx-dg-mask.is-open { display: flex; animation: cxDgFade .3s ease both; }
+@keyframes cxDgFade { from { opacity: 0; } to { opacity: 1; } }
+
+.cx-dg-card {
+  position: relative;
+  width: min(392px, 94vw);
+  max-height: 88vh;
+  display: flex; flex-direction: column;
+  border-radius: 20px;
+  background: #fff;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, .08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .16), 0 2px 8px rgba(0, 0, 0, .04);
+  overflow: hidden;
+  animation: cxDgIn .5s cubic-bezier(.22, 1, .36, 1) both;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+}
+@keyframes cxDgIn {
+  from { opacity: 0; transform: translateY(26px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 抬头：一行小字 + 大标题 + 细线日期，和主页标题一个调子 */
+.cx-dg-band {
+  position: relative;
+  padding: 24px 22px 0;
+  display: flex; flex-direction: column;
+  background: #fff;
+}
+.cx-dg-band::after {
+  content: '✦  传 讯 · 今 日 公 告  ✦';
+  position: absolute; top: 13px; left: 0; right: 0;
+  text-align: center;
+  font-size: 7.5px; letter-spacing: .34em;
+  color: rgba(0, 0, 0, .34);
+}
+.cx-dg-band-img { display: none; }
+.cx-dg-band.has-img .cx-dg-band-img {
+  display: block;
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: .16;
+}
+.cx-dg-band.has-img::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .94));
+}
+
+.cx-dg-top { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; margin-top: 20px; }
+.cx-dg-emoji {
+  width: 46px; height: 46px; flex: none;
+  border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 21px;
+  background: #fafafa;
+  border: 1px solid rgba(0, 0, 0, .08);
+  color: #111;
+  /* 节日 emoji（🎆🎄🥟…）去色，免得白纸黑字的卡里冒出一块彩色 */
+  filter: grayscale(1) contrast(1.05);
+}
+.cx-dg-head { flex: 1; min-width: 0; }
+.cx-dg-label {
+  font-size: 8.5px; letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(0, 0, 0, .38); margin-bottom: 6px;
+}
+.cx-dg-title {
+  font-size: 25px; font-weight: 500; letter-spacing: .05em; line-height: 1.28;
+  color: #111;
+  word-break: break-word;
+}
+.cx-dg-stamp {
+  position: relative; z-index: 2;
+  margin: 15px 0 0;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 9.5px; letter-spacing: .18em;
+  color: rgba(0, 0, 0, .38);
+}
+.cx-dg-stamp::before, .cx-dg-stamp::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .14));
+}
+.cx-dg-stamp::after { background: linear-gradient(270deg, transparent, rgba(0, 0, 0, .14)); }
+
+/* 正文 */
+.cx-dg-body {
+  padding: 16px 18px 18px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+}
+.cx-dg-sec {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 9px; letter-spacing: .26em; text-transform: uppercase;
+  color: rgba(0, 0, 0, .42); margin-bottom: 10px;
+}
+.cx-dg-sec i {
+  width: 4px; height: 4px; border-radius: 50%; background: #111; flex: none;
+}
+.cx-dg-sec::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .12), transparent);
+}
+
+.cx-dg-mood {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: #fafafa;
+  border: 1px solid rgba(0, 0, 0, .07);
+  margin-bottom: 9px;
+}
+.cx-dg-mood-icon { font-size: 26px; line-height: 1; flex: none; }
+.cx-dg-mood-main { flex: 1; min-width: 0; }
+.cx-dg-mood-name { font-size: 13.5px; font-weight: 500; letter-spacing: .01em; color: #111; }
+.cx-dg-mood-sub { font-size: 11px; color: #8a8a8a; margin-top: 4px; line-height: 1.7; }
+
+.cx-dg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+.cx-dg-cell {
+  padding: 11px 13px 12px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .08);
+}
+.cx-dg-cell-k {
+  font-size: 8.5px; letter-spacing: .16em; color: rgba(0, 0, 0, .42);
+  margin-bottom: 5px;
+}
+.cx-dg-cell-v { font-size: 13.5px; font-weight: 500; letter-spacing: .02em; color: #111; line-height: 1.45; }
+
+.cx-dg-note {
+  position: relative;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .08);
+  font-size: 12.5px; line-height: 1.9; color: #3a3a3a;
+  text-align: center;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.cx-dg-note::before, .cx-dg-note::after {
+  position: absolute; font-family: Georgia, serif; font-size: 44px; line-height: 1;
+  color: rgba(0, 0, 0, .07); font-weight: 900;
+}
+.cx-dg-note::before { content: '“'; top: -2px; left: 10px; }
+.cx-dg-note::after { content: '”'; bottom: -16px; right: 10px; }
+.cx-dg-note-text { position: relative; z-index: 1; }
+
+.cx-dg-deco { display: none; margin-bottom: 10px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(0, 0, 0, .07); }
+.cx-dg-deco img { display: block; width: 100%; max-height: 150px; object-fit: cover; }
+
+.cx-dg-foot { display: flex; align-items: center; gap: 9px; }
+.cx-dg-ok {
+  flex: 1;
+  padding: 12px 14px;
+  border: none; border-radius: 13px;
+  background: #111; color: #fff;
+  font-family: inherit; font-size: 12.5px; letter-spacing: .2em;
+  cursor: pointer;
+  transition: transform .22s cubic-bezier(.4, 0, .2, 1), opacity .22s ease;
+}
+.cx-dg-ok:hover { opacity: .88; }
+.cx-dg-ok:active { transform: scale(.98); }
+.cx-dg-edit, .cx-dg-x {
+  flex: none;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .1);
+  background: #fff; color: #6a6a6a;
+  font-size: 14px; cursor: pointer;
+}
+.cx-dg-x {
+  position: absolute; top: 12px; right: 12px; z-index: 5;
+  width: 28px; height: 28px; font-size: 12px;
+}
+.cx-dg-edit:hover, .cx-dg-x:hover { background: #f6f6f6; }
+
+/* 编辑面板：和主页底部面板一致 */
+.cx-dg-ed {
+  position: fixed; inset: 0; z-index: 9999;
+  display: none; align-items: flex-end; justify-content: center;
+  background: rgba(0, 0, 0, .4);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.cx-dg-ed.is-open { display: flex; }
+.cx-dg-ed-box {
+  width: min(430px, 100vw); max-height: 88vh; overflow-y: auto;
+  background: #fff; color: #111;
+  border-radius: 20px 20px 0 0;
+  padding: 16px 16px 20px;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  animation: cxDgSheet .3s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes cxDgSheet { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.cx-dg-ed-h {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 14px; font-weight: 500; margin-bottom: 12px; letter-spacing: .04em;
+}
+.cx-dg-ed-h button {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .1); background: #fff; cursor: pointer; color: #6a6a6a;
+}
+.cx-dg-f { margin-bottom: 11px; }
+.cx-dg-f > label {
+  display: block; font-size: 10px; letter-spacing: .12em;
+  color: rgba(0, 0, 0, .45); margin-bottom: 5px;
+}
+.cx-dg-f input[type="text"], .cx-dg-f textarea {
+  width: 100%; box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, .1); border-radius: 10px;
+  background: #fff; color: #111; font-family: inherit; font-size: 12.5px;
+  padding: 9px 11px; line-height: 1.75; resize: vertical;
+}
+.cx-dg-f textarea { min-height: 64px; }
+.cx-dg-f .hint { font-size: 10.5px; color: #8a8a8a; margin-top: 4px; line-height: 1.6; }
+.cx-dg-ed-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.cx-dg-ed-row button {
+  flex: 1; min-width: 96px; padding: 10px;
+  border-radius: 11px; border: 1px solid rgba(0, 0, 0, .1);
+  background: #fff; color: #111; font-family: inherit; font-size: 12px; cursor: pointer;
+}
+.cx-dg-ed-row button.is-main { background: #111; color: #fff; border-color: #111; }
+.cx-dg-thumb {
+  display: none; margin-top: 8px; border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, .1);
+}
+.cx-dg-thumb img { display: block; width: 100%; max-height: 120px; object-fit: cover; }
+
+/* 聊天页头部的小入口（放在「⋯」左边） */
+.cx-dg-btn {
+  border: none; background: transparent; cursor: pointer;
+  width: 26px; height: 26px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; line-height: 1; padding: 0;
+  color: var(--soft-ink, #555); opacity: .82;
+  border-radius: 50%;
+  margin: 0 2px 0 0;
+}
+.cx-dg-btn:hover { opacity: 1; background: rgba(0, 0, 0, .05); }
+.cx-dg-btn:active { transform: scale(.92); }
+
+/* 暗色主题下也保持「纸」的逻辑：黑底、白字、灰线 */
+html[data-theme="dark"] .cx-dg-card,
+html[data-theme="dark"] .cx-dg-band,
+html[data-theme="dark"] .cx-dg-body { background: #161616; color: #f2f2f2; border-color: rgba(255, 255, 255, .1); }
+html[data-theme="dark"] .cx-dg-title,
+html[data-theme="dark"] .cx-dg-cell-v,
+html[data-theme="dark"] .cx-dg-mood-name { color: #f2f2f2; }
+html[data-theme="dark"] .cx-dg-cell,
+html[data-theme="dark"] .cx-dg-note,
+html[data-theme="dark"] .cx-dg-edit,
+html[data-theme="dark"] .cx-dg-x { background: #1d1d1d; border-color: rgba(255, 255, 255, .12); color: #ddd; }
+html[data-theme="dark"] .cx-dg-mood { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .1); }
+html[data-theme="dark"] .cx-dg-emoji { background: #1d1d1d; border-color: rgba(255, 255, 255, .12); color: #f2f2f2; }
+html[data-theme="dark"] .cx-dg-ok { background: #f2f2f2; color: #111; }
+html[data-theme="dark"] .cx-dg-note { color: #cfcfcf; }
+html[data-theme="dark"] .cx-dg-band.has-img::before { background: linear-gradient(180deg, rgba(0, 0, 0, .6), rgba(0, 0, 0, .85)); }
+
+@media (max-width: 420px) {
+  .cx-dg-title { font-size: 22px; }
+  .cx-dg-band { padding: 22px 18px 0; }
+}

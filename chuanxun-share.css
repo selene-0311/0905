@@ -1,0 +1,165 @@
+/* 传讯 · 聊天分享模块
+   ① 输入栏多一枚「分享」按钮；② 半屏面板：粘链接 → 自动认平台 → 可选一句话；
+   ③ 发出去以后，气泡被改写成一张「链接名片」（平台徽标 + 标题 + 域名 + 打开原帖）；
+   ④ TA 会在几秒后回来评价一句，也可以随时点「让 TA 评一句」。 */
+
+/* ---------- 输入栏按钮 ---------- */
+#cx-share-btn { order: -1; }
+
+/* ---------- 面板 ---------- */
+.cx-share-mask {
+  position: fixed; inset: 0; z-index: 9600;
+  background: rgba(18, 16, 14, .38);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: cx-sm-fade .18s ease both;
+}
+.cx-share-mask[hidden] { display: none; }
+@keyframes cx-sm-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.cx-share-sheet {
+  width: 100%; max-width: 560px;
+  background: #f7f5f0;
+  color: #111;
+  border-radius: 20px 20px 0 0;
+  border-top: 1px solid rgba(17, 17, 17, .10);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, .18);
+  padding: 18px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  animation: cx-sm-up .26s cubic-bezier(.22, .8, .3, 1) both;
+  max-height: 88vh; overflow-y: auto;
+  font-family: inherit;
+}
+@keyframes cx-sm-up { from { transform: translateY(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+
+.cx-share-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.cx-share-head h3 {
+  margin: 0; font-size: 16px; font-weight: 600; letter-spacing: .06em;
+}
+.cx-share-head .cx-share-x {
+  width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(17, 17, 17, .12);
+  background: transparent; color: #111; font-size: 13px; line-height: 1; cursor: pointer;
+}
+.cx-share-x:hover { background: rgba(17, 17, 17, .06); }
+
+.cx-share-field { margin-bottom: 12px; }
+.cx-share-field label {
+  display: block; font-size: 11px; color: #7c7872; letter-spacing: .08em; margin-bottom: 6px;
+}
+.cx-share-field input {
+  width: 100%; box-sizing: border-box;
+  padding: 11px 12px;
+  font: inherit; font-size: 13px; color: #111;
+  background: #fff; border: 1px solid rgba(17, 17, 17, .12); border-radius: 10px;
+  outline: none;
+}
+.cx-share-field input:focus { border-color: rgba(17, 17, 17, .42); }
+.cx-share-field input::placeholder { color: #b4aea6; }
+
+.cx-share-hint {
+  display: flex; align-items: center; gap: 8px;
+  margin: -4px 0 12px; font-size: 11px; color: #7c7872;
+}
+.cx-share-plat {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 99px;
+  background: #111; color: #f7f5f0; font-size: 10.5px; letter-spacing: .06em;
+}
+.cx-share-plat.is-empty { background: rgba(17, 17, 17, .08); color: #7c7872; }
+
+.cx-share-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 16px; }
+.cx-share-quick span {
+  font-size: 10.5px; color: #7c7872; letter-spacing: .04em;
+  border: 1px dashed rgba(17, 17, 17, .16); border-radius: 99px; padding: 3px 9px;
+}
+
+.cx-share-send {
+  width: 100%; padding: 13px; border: none; border-radius: 12px; cursor: pointer;
+  background: #111; color: #f7f5f0; font: inherit; font-size: 14px; letter-spacing: .18em;
+  transition: transform .16s ease, opacity .16s ease;
+}
+.cx-share-send:hover { transform: translateY(-1px); }
+.cx-share-send:active { transform: none; opacity: .86; }
+.cx-share-tip { margin: 10px 0 0; font-size: 10.5px; color: #a09a92; line-height: 1.6; letter-spacing: .02em; }
+
+/* 深色主题 */
+[data-theme="dark"] .cx-share-sheet { background: #17171a; color: #ece8e1; border-top-color: rgba(255, 255, 255, .10); }
+[data-theme="dark"] .cx-share-head .cx-share-x { border-color: rgba(255, 255, 255, .18); color: #ece8e1; }
+[data-theme="dark"] .cx-share-field label,
+[data-theme="dark"] .cx-share-hint,
+[data-theme="dark"] .cx-share-quick span { color: #9b968e; }
+[data-theme="dark"] .cx-share-field input {
+  background: #0f0f12; color: #ece8e1; border-color: rgba(255, 255, 255, .14);
+}
+[data-theme="dark"] .cx-share-field input::placeholder { color: #6c6862; }
+[data-theme="dark"] .cx-share-plat { background: #ece8e1; color: #17171a; }
+[data-theme="dark"] .cx-share-plat.is-empty { background: rgba(255, 255, 255, .10); color: #9b968e; }
+[data-theme="dark"] .cx-share-send { background: #ece8e1; color: #17171a; }
+
+/* ---------- 气泡里的「链接名片」 ---------- */
+.msg-bubble.cx-share-bubble {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  max-width: min(78vw, 320px);
+}
+.cx-share-bubble .cx-sc-raw { display: none; }
+
+.cx-sc {
+  display: block;
+  background: #fff;
+  border: 1px solid rgba(17, 17, 17, .10);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .07);
+  font-size: 12.5px; line-height: 1.6; color: #111;
+}
+.msg-in .cx-sc { background: #fffdf8; }
+.cx-sc-top {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 12px 0;
+}
+.cx-sc-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px; border-radius: 99px;
+  background: #111; color: #f7f5f0;
+  font-size: 10px; letter-spacing: .08em;
+}
+.cx-sc-title {
+  flex: 1; min-width: 0;
+  font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cx-sc-note {
+  padding: 8px 12px 0;
+  font-size: 12px; color: #4a4640; line-height: 1.65;
+  white-space: pre-wrap; word-break: break-word;
+}
+.cx-sc-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px 10px;
+  margin-top: 8px;
+  border-top: 1px dashed rgba(17, 17, 17, .10);
+}
+.cx-sc-host { font-size: 10.5px; color: #a09a92; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cx-sc-act { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.cx-sc-open {
+  font-size: 11px; color: #111; text-decoration: none;
+  border-bottom: 1px solid rgba(17, 17, 17, .4); padding-bottom: 1px; letter-spacing: .04em;
+}
+.cx-sc-ask {
+  font-size: 11px; color: #7c7872; background: transparent; border: none;
+  border-bottom: 1px dotted rgba(17, 17, 17, .28); padding: 0 0 1px; cursor: pointer; font-family: inherit;
+}
+.cx-sc-ask:hover { color: #111; }
+
+[data-theme="dark"] .cx-sc { background: #17171a; border-color: rgba(255, 255, 255, .12); color: #ece8e1; }
+[data-theme="dark"] .msg-in .cx-sc { background: #1c1c20; }
+[data-theme="dark"] .cx-sc-badge { background: #ece8e1; color: #17171a; }
+[data-theme="dark"] .cx-sc-note { color: #c9c3ba; }
+[data-theme="dark"] .cx-sc-foot { border-top-color: rgba(255, 255, 255, .12); }
+[data-theme="dark"] .cx-sc-open { color: #ece8e1; border-bottom-color: rgba(255, 255, 255, .4); }
+[data-theme="dark"] .cx-sc-ask { color: #9b968e; border-bottom-color: rgba(255, 255, 255, .28); }

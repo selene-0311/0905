@@ -1,0 +1,84 @@
+/* 传讯 · 音乐卡改造：黑胶唱片式封面 + 一起听了 N 分钟
+   只覆盖表现层，不动 music-player.js 的逻辑 */
+
+/* 唱片本体：把原来的方形/圆形封面改成一张黑胶盘，
+   封面图只当中心标签（直径 62%），外圈压黑胶纹路 */
+#mw-cover.cx-disc {
+  border-radius: 50%;
+  background-color: #101013;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .34), 0 0 0 1px rgba(255, 255, 255, .06);
+  border: none;
+  overflow: hidden;
+  animation: cx-spin 5.6s linear infinite;
+  animation-play-state: paused;
+}
+#music-widget.is-playing #mw-cover.cx-disc { animation-play-state: running; }
+
+/* 黑胶纹路：中心挖空，露出封面当标签 */
+#mw-cover.cx-disc .cx-groove {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 2;
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(0, 0, 0, 0) 0 30.4%,
+      #17171b 31%, #26262d 33%, #0f0f12 36.5%, #1f1f26 39.5%, #0d0d10 43%,
+      #24242c 46%, #101014 49.5%, #1c1c22 52.5%, #0c0c0f 56%, #23232b 59%,
+      #101014 62.5%, #1a1a20 66%, #0b0b0e 69.5%, #212128 73%, #0f0f13 77%,
+      #191920 81%, #0a0a0d 85%, #1e1e25 89%, #0b0b0e 94%, #14141a 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10);
+}
+/* 一道斜向反光，让盘面有塑料感 */
+#mw-cover.cx-disc .cx-shine {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 3;
+  background: linear-gradient(126deg,
+    rgba(255, 255, 255, .20) 0%,
+    rgba(255, 255, 255, .06) 22%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 62%,
+    rgba(255, 255, 255, .08) 80%,
+    rgba(255, 255, 255, .16) 100%);
+  mix-blend-mode: screen;
+}
+/* 中心小孔 */
+#mw-cover.cx-disc .cx-hole {
+  position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 50%;
+  transform: translate(-50%, -50%); z-index: 4;
+  background: #f7f5f0;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .45);
+}
+/* 没有封面图时的标签：一圈细环 + 一枚音符由原来的图标承担，这里只补底纹 */
+#mw-cover.cx-disc:not(.has-cover) {
+  background-image: radial-gradient(circle at 50% 50%, #f2ece1 0 29%, #141418 30%);
+}
+#mw-cover.cx-disc:not(.has-cover) .mw-cover-ico { color: #6b6660; }
+
+@keyframes cx-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #mw-cover.cx-disc { animation: none; }
+}
+
+/* 一起听了 N 分钟 */
+.mw-together {
+  display: flex; align-items: center; gap: 5px;
+  margin-top: 5px;
+  font-size: 10px; line-height: 1.5; color: var(--muted);
+  letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mw-together .cx-mt-dot {
+  width: 4px; height: 4px; border-radius: 50%; background: #111;
+  opacity: .45; flex: 0 0 auto;
+}
+.mw-together.is-live .cx-mt-dot {
+  opacity: 1;
+  animation: cx-dot-breathe 1.5s ease-in-out infinite;
+}
+@keyframes cx-dot-breathe {
+  0%, 100% { transform: scale(.8); opacity: .5; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+/* 深色主题下盘面反光收一点，免得发灰 */
+[data-theme="dark"] #mw-cover.cx-disc .cx-shine { opacity: .7; }
+[data-theme="dark"] #mw-cover.cx-disc .cx-hole { background: #1b1b1f; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
+
+/* 桌面平板尺寸同步放大 */
+html.tablet #mw-cover.cx-disc { width: 88px; height: 88px; }

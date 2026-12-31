@@ -1,0 +1,82 @@
+/* ============================================================
+   传讯皮肤 —— 把「传讯」的宋体黑白接进 Mochi 的引擎
+   只改观感：字体、字重、字距、行高、细分隔线。
+   不动布局、不改配色变量、不碰任何交互逻辑。
+   ============================================================ */
+
+/* ---------- 1. 字体：全站换成宋体 ---------- */
+html,
+body,
+button,
+input,
+textarea,
+select {
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', 'Source Han Serif SC', 'Times New Roman', serif !important;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 数字与英文保持等宽感的克制：只收字距，不换字体 */
+input[type="number"],
+input[type="time"],
+input[type="date"],
+input[type="tel"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 2. 标题：字距拉开一点，像信的抬头 ---------- */
+.page-title,
+.sheet-title,
+.set-title,
+.sec-title,
+h1, h2, h3 {
+  letter-spacing: .04em;
+  font-weight: 500;
+}
+
+/* ---------- 3. 正文：行高松一点，读起来像纸上说话 ---------- */
+.msg-text,
+.bubble-text,
+.card-body,
+.set-desc,
+.hint {
+  line-height: 1.72;
+  letter-spacing: .01em;
+}
+
+/* ---------- 4. 小标签、胶囊：克制的字距 ---------- */
+.pill,
+.chip,
+.tag,
+.badge,
+[class*="-pill"],
+[class*="-chip"] {
+  letter-spacing: .06em;
+}
+
+/* ---------- 5. 输入区：去掉系统默认的现代感 ---------- */
+textarea,
+input[type="text"],
+input[type="search"],
+[contenteditable="true"] {
+  letter-spacing: .02em;
+}
+
+/* ---------- 6. 开屏与公告：像一页信纸 ---------- */
+.splash-box,
+.splash-brandcard {
+  letter-spacing: .015em;
+}
+.splash-title,
+.splash-head {
+  letter-spacing: .06em;
+  font-weight: 500;
+}
+
+/* ---------- 7. 暗色下不做额外处理，交给原主题变量 ---------- */
+html[data-theme="dark"] body {
+  -webkit-font-smoothing: antialiased;
+}

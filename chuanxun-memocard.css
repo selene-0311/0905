@@ -1,0 +1,111 @@
+/* ============================================================
+   传讯 · 纪念卡（图一那张）
+   一张纸上写着某一天、某个人、某一句话；可以保存成图片，也可以收进纪念册。
+   自绘 canvas 出图，不依赖任何外部库。
+   ============================================================ */
+
+.cx-mc {
+  position: fixed;
+  inset: 0;
+  z-index: 9400;
+  background: rgba(24, 22, 26, .62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  box-sizing: border-box;
+}
+.cx-mc[hidden] { display: none; }
+.cx-mc-box {
+  width: 100%;
+  max-width: 400px;
+  max-height: 94vh;
+  overflow: auto;
+  border-radius: 16px;
+  background: #f7f3ea;
+  color: #2f2a24;
+  padding: 14px 14px 16px;
+  box-sizing: border-box;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .3);
+  animation: cxMcIn .24s ease-out;
+}
+@keyframes cxMcIn { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
+.cx-mc-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  letter-spacing: .08em;
+  font-weight: 600;
+}
+.cx-mc-h .x {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  color: #8b8577;
+  cursor: pointer;
+}
+.cx-mc-prev {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(90, 74, 128, .16);
+  background: #fff;
+  display: block;
+}
+.cx-mc-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 8px;
+}
+.cx-mc-chip {
+  padding: 5px 11px;
+  font-size: 11.5px;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 74, 128, .24);
+  background: #fffdf8;
+  color: #6b6355;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: .06em;
+}
+.cx-mc-chip.sel { background: #3d3355; border-color: #3d3355; color: #f7f3fb; }
+.cx-mc-f { margin-bottom: 8px; }
+.cx-mc-f label {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  color: #948d80;
+  margin-bottom: 4px;
+}
+.cx-mc-f input,
+.cx-mc-f textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid rgba(90, 74, 128, .18);
+  border-radius: 8px;
+  background: #fffdf8;
+  color: #2f2a24;
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.65;
+  outline: none;
+  resize: vertical;
+}
+.cx-mc-btns { display: flex; gap: 7px; margin-top: 4px; }
+.cx-mc-btns button {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 9px;
+  border: 1px solid rgba(90, 74, 128, .22);
+  background: #fffdf8;
+  color: #4b4360;
+  font-size: 12.5px;
+  font-family: inherit;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.cx-mc-btns button.is-main { background: #3d3355; border-color: #3d3355; color: #f7f3fb; }

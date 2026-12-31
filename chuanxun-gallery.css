@@ -1,0 +1,179 @@
+/* ===========================================================
+   传讯 · 画廊（照 milk 的「传讯专属画廊」搬进手机桌面美化页）
+   - 入口：美化页 tab 下面一张细线卡（三个 tab 都能看见）
+   - 面板：内置（随包 6 张纸墨素材）/ 我的（聊天壁纸库）/ 线上（milk 原画廊）
+   - 点一张 = 套用为聊天壁纸，跟聊天设置→美化→壁纸里点缩略图是同一条路
+   =========================================================== */
+
+/* 入口卡：细线、白底，跟美化页其他行一个调子 */
+.cxg-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 12px 2px;
+  padding: 11px 13px;
+  border: 1px solid var(--card-border, rgba(0, 0, 0, .1));
+  border-radius: 12px;
+  background: var(--card-bg, #fff);
+  color: var(--ink, #111);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .18s ease, opacity .18s ease;
+  flex-shrink: 0;
+}
+.cxg-entry:active { transform: scale(.985); opacity: .9; }
+.cxg-entry .cxg-ico {
+  flex: none;
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 0, 0, .1);
+  background: #fafafa;
+  font-size: 15px;
+}
+.cxg-entry .cxg-txt { flex: 1; min-width: 0; }
+.cxg-entry .cxg-h { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: .02em; }
+.cxg-entry .cxg-s { display: block; font-size: 11px; color: var(--muted, #8a8a8a); margin-top: 2px; line-height: 1.4; }
+.cxg-entry .cxg-n {
+  flex: none;
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--muted, #8a8a8a);
+  border: 1px solid rgba(0, 0, 0, .08);
+  border-radius: 99px;
+  padding: 3px 8px;
+}
+.cxg-entry .cxg-arrow { flex: none; font-size: 15px; color: var(--muted, #bbb); }
+
+/* 面板 */
+.cxg-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .38);
+  backdrop-filter: blur(4px);
+  padding: 16px;
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+}
+.cxg-mask[hidden] { display: none; }
+.cxg-panel {
+  width: min(420px, 96vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, .08);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .2);
+  overflow: hidden;
+  animation: cxgIn .26s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes cxgIn { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+.cxg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 16px 11px;
+}
+.cxg-head .cxg-title { font-size: 15px; font-weight: 500; letter-spacing: .06em; }
+.cxg-head .cxg-sub { font-size: 10.5px; color: #8a8a8a; margin-top: 3px; letter-spacing: .04em; }
+.cxg-x {
+  flex: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .1);
+  background: #fff;
+  color: #555;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cxg-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 16px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, .07);
+}
+.cxg-tabs button {
+  padding: 6px 13px;
+  border: 1px solid rgba(0, 0, 0, .1);
+  border-radius: 99px;
+  background: #fff;
+  color: #444;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+.cxg-tabs button.sel { background: #111; border-color: #111; color: #fff; }
+.cxg-body { padding: 13px 16px 16px; overflow-y: auto; }
+.cxg-pane[hidden] { display: none; }
+.cxg-hint { font-size: 11px; line-height: 1.8; color: #8a8a8a; margin: 0 0 11px; }
+.cxg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.cxg-cell {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, .08);
+  background: #f5f3ee;
+  cursor: pointer;
+}
+.cxg-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cxg-cell.on { border-color: #111; box-shadow: 0 0 0 1px #111 inset; }
+.cxg-cell .cxg-nm {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 4px 6px;
+  font-size: 10px;
+  letter-spacing: .08em;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .55));
+}
+.cxg-cell .cxg-del {
+  position: absolute;
+  top: 3px; right: 3px;
+  width: 19px; height: 19px;
+  line-height: 17px;
+  text-align: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: 12px;
+}
+.cxg-btn {
+  width: 100%;
+  margin-top: 11px;
+  padding: 11px;
+  border: 1px solid #111;
+  border-radius: 11px;
+  background: #111;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.cxg-btn.ghost { background: #fff; color: #111; border-color: rgba(0, 0, 0, .14); }
+.cxg-empty { font-size: 12px; color: #9a9a9a; text-align: center; padding: 26px 0 8px; line-height: 1.8; }
+.cxg-rule { height: 1px; background: rgba(0, 0, 0, .07); margin: 13px 0; }
+.cxg-line { font-size: 12px; line-height: 1.9; color: #444; margin: 0 0 8px; }
+.cxg-url { font-size: 10.5px; color: #9a9a9a; word-break: break-all; margin: 6px 0 0; }
+
+html[data-theme="dark"] .cxg-panel,
+html[data-theme="dark"] .cxg-entry { background: #1a1a1a; color: #f2f2f2; border-color: rgba(255, 255, 255, .12); }
+html[data-theme="dark"] .cxg-entry .cxg-ico,
+html[data-theme="dark"] .cxg-x,
+html[data-theme="dark"] .cxg-tabs button,
+html[data-theme="dark"] .cxg-btn.ghost { background: #222; color: #eee; border-color: rgba(255, 255, 255, .14); }
+html[data-theme="dark"] .cxg-tabs button.sel,
+html[data-theme="dark"] .cxg-btn { background: #f2f2f2; color: #111; border-color: #f2f2f2; }
+html[data-theme="dark"] .cxg-tabs { border-color: rgba(255, 255, 255, .1); }
+html[data-theme="dark"] .cxg-line { color: #cfcfcf; }

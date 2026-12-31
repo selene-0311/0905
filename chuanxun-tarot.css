@@ -1,0 +1,409 @@
+/* ============================================================
+   传讯 · 电子抽牌（塔罗）
+   照图二那种淡紫电子牌阵：牌背朝上一排，指尖点哪张翻哪张。
+   ============================================================ */
+
+.cx-tarot {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: calc(min(430px, 100vw) / -2);
+  width: min(430px, 100vw);
+  z-index: 9200;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #f6f2fb 0%, #ece6f6 46%, #e3ddf0 100%);
+  color: #2a2438;
+  overflow: hidden;
+  animation: cxTIn .26s ease-out;
+  box-shadow: 0 0 0 1px rgba(90,74,128,.06), 0 24px 60px rgba(40,30,60,.28);
+}
+@keyframes cxTIn { from { opacity: 0; } to { opacity: 1; } }
+.cx-tarot[hidden] { display: none; }
+
+.cx-t-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 6px;
+}
+.cx-t-title {
+  font-size: 16px;
+  letter-spacing: .16em;
+  font-weight: 500;
+  color: #2a2438;
+}
+.cx-t-title small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .22em;
+  color: #8f86a6;
+  margin-top: 3px;
+  font-weight: 400;
+}
+.cx-t-x {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(90, 74, 128, .22);
+  background: rgba(255, 255, 255, .55);
+  color: #5a4a80;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cx-t-modes {
+  flex: none;
+  display: flex;
+  gap: 7px;
+  padding: 8px 16px 0;
+}
+.cx-t-mode {
+  padding: 5px 12px;
+  font-size: 11.5px;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 74, 128, .2);
+  background: rgba(255, 255, 255, .5);
+  color: #6b5f86;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: .05em;
+}
+.cx-t-mode.sel {
+  background: #3d3355;
+  border-color: #3d3355;
+  color: #f6f2fb;
+}
+
+/* ---------- 牌阵 ---------- */
+.cx-t-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+.cx-t-fan {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cx-t-card {
+  position: absolute;
+  width: 96px;
+  height: 150px;
+  border-radius: 9px;
+  cursor: pointer;
+  transform-origin: 50% 120%;
+  transition: transform .38s cubic-bezier(.3, .1, .3, 1), opacity .3s ease, box-shadow .3s ease;
+  box-shadow: 0 6px 14px rgba(58, 44, 92, .16);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.cx-t-card:hover { box-shadow: 0 10px 22px rgba(58, 44, 92, .26); }
+.cx-t-face,
+.cx-t-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  transition: opacity .16s ease;
+}
+.cx-t-back {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.5) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.5) 0 1px, transparent 1px 7px),
+    linear-gradient(160deg, #9d92c4 0%, #8277ae 50%, #6f649b 100%);
+  border: 1px solid rgba(255, 255, 255, .55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cx-t-back::after {
+  content: '✦';
+  font-size: 20px;
+  color: rgba(255, 255, 255, .8);
+  text-shadow: 0 0 10px rgba(255, 255, 255, .6);
+}
+.cx-t-face {
+  background: linear-gradient(168deg, #fffdf7 0%, #f7f1e4 100%);
+  border: 1px solid rgba(120, 102, 150, .3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  opacity: 0;
+  padding: 6px;
+  box-sizing: border-box;
+}
+.cx-t-card.is-flip .cx-t-face { opacity: 1; }
+.cx-t-card.is-flip .cx-t-back { opacity: 0; }
+.cx-t-face .num {
+  font-size: 8px;
+  letter-spacing: .12em;
+  color: #8a7b5f;
+  font-variant-numeric: tabular-nums;
+}
+.cx-t-face .gl {
+  font-size: 26px;
+  line-height: 1;
+  color: #4a3d2c;
+}
+.cx-t-face .nm {
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  color: #3f3427;
+  text-align: center;
+}
+.cx-t-face .og {
+  font-size: 7.5px;
+  letter-spacing: .06em;
+  color: #9a8b74;
+  text-transform: uppercase;
+}
+.cx-t-card.is-rev .cx-t-face { transform: rotate(180deg); }
+.cx-t-card.is-picked {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-90px) scale(.82) rotate(0deg) !important;
+}
+
+/* 已抽出的牌 */
+.cx-t-row {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 4px 12px 10px;
+  min-height: 122px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.cx-t-slot {
+  width: 74px;
+  text-align: center;
+}
+.cx-t-slot .mini {
+  width: 74px;
+  height: 116px;
+  border-radius: 7px;
+  border: 1px dashed rgba(90, 74, 128, .28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #9b91b0;
+  letter-spacing: .08em;
+  background: rgba(255, 255, 255, .35);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.cx-t-slot .mini.filled { border-style: solid; padding: 0; }
+.cx-t-slot .mini .cx-t-face { position: relative; inset: auto; width: 100%; height: 100%; transform: none; opacity: 1; }
+.cx-t-slot .mini .cx-t-face .gl { font-size: 24px; }
+.cx-t-slot .lbl {
+  margin-top: 5px;
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  color: #7d7295;
+}
+
+/* ---------- 底栏 ---------- */
+.cx-t-foot {
+  flex: none;
+  padding: 6px 16px 16px;
+}
+.cx-t-q {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(90, 74, 128, .2);
+  background: rgba(255, 255, 255, .6);
+  color: #2a2438;
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+  margin-bottom: 9px;
+}
+.cx-t-q::placeholder { color: #a99fbd; }
+.cx-t-btns { display: flex; gap: 8px; }
+.cx-t-btn {
+  flex: 1;
+  padding: 11px 0;
+  border-radius: 11px;
+  border: 1px solid rgba(90, 74, 128, .26);
+  background: rgba(255, 255, 255, .6);
+  color: #4b3f6b;
+  font-size: 13px;
+  font-family: inherit;
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+.cx-t-btn.is-main {
+  background: #3d3355;
+  border-color: #3d3355;
+  color: #f7f3fb;
+}
+.cx-t-btn:disabled { opacity: .45; cursor: default; }
+.cx-t-hint {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 10.5px;
+  color: #9287ab;
+  letter-spacing: .06em;
+  min-height: 14px;
+}
+
+/* ---------- 解读层 ---------- */
+.cx-t-read {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  margin-left: calc(min(430px, 100vw) / -2);
+  width: min(430px, 100vw);
+  box-sizing: border-box;
+  max-height: 76%;
+  overflow: auto;
+  border-radius: 20px 20px 0 0;
+  background: rgba(255, 253, 250, .97);
+  box-shadow: 0 -10px 30px rgba(58, 44, 92, .18);
+  padding: 18px 18px 20px;
+  animation: cxTUp .3s ease-out;
+  z-index: 30;
+}
+.cx-t-read[hidden] { display: none; }
+@keyframes cxTUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.cx-t-read h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  letter-spacing: .1em;
+  font-weight: 600;
+  color: #2a2438;
+}
+.cx-t-read .who {
+  font-size: 10.5px;
+  color: #948aa8;
+  letter-spacing: .06em;
+  margin-bottom: 12px;
+}
+.cx-t-line {
+  padding: 9px 0;
+  border-top: 1px solid rgba(90, 74, 128, .13);
+  font-size: 12.8px;
+  line-height: 1.78;
+  color: #3a3348;
+}
+.cx-t-line:first-of-type { border-top: 0; }
+.cx-t-line b {
+  font-weight: 600;
+  letter-spacing: .04em;
+  margin-right: 6px;
+}
+.cx-t-line .pos {
+  display: inline-block;
+  font-size: 9.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(90, 74, 128, .25);
+  color: #7b6f96;
+  margin-right: 6px;
+  letter-spacing: .08em;
+}
+.cx-t-sum {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(122, 104, 160, .09);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #4a415e;
+}
+.cx-t-acts {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.cx-t-acts button {
+  flex: 1;
+  min-width: 96px;
+  padding: 10px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(90, 74, 128, .26);
+  background: rgba(255, 255, 255, .8);
+  color: #4b3f6b;
+  font-size: 12.5px;
+  font-family: inherit;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.cx-t-acts button.is-main { background: #3d3355; border-color: #3d3355; color: #f7f3fb; }
+
+/* ---------- 占卜页头部的入口 ---------- */
+.cx-t-entry {
+  margin-left: auto;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  border-radius: 999px;
+  border: 1px solid var(--pill-border, #ddd);
+  background: var(--card-bg, #fff);
+  color: var(--soft-ink, #555);
+  font-family: inherit;
+  letter-spacing: .04em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ---------- 纪念册（列表） ---------- */
+.cx-t-album {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: calc(min(430px, 100vw) / -2);
+  width: min(430px, 100vw);
+  box-sizing: border-box;
+  z-index: 40;
+  background: rgba(246, 242, 251, .99);
+  overflow: auto;
+  padding: 16px;
+}
+.cx-t-album[hidden] { display: none; }
+.cx-t-album h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  letter-spacing: .1em;
+  color: #2a2438;
+}
+.cx-t-album .grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+.cx-t-album .item {
+  border-radius: 10px;
+  border: 1px solid rgba(90, 74, 128, .18);
+  background: #fffdf8;
+  padding: 9px 10px;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #4a415e;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cx-t-album .item b { display: block; font-size: 12.5px; margin-bottom: 3px; color: #2a2438; }
+.cx-t-album .item i { font-style: normal; color: #9a90ad; font-size: 10px; }
